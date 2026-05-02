@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>刘禹阔 Luke</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(160deg, #f0f4f8 0%, #e8eef4 30%, #f5f3f0 60%, #eef2f6 100%);
+      color: #2c2c2c;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      right: -150px;
+      background: radial-gradient(circle, rgba(140,180,220,0.35) 0%, transparent 70%);
+      animation: floatOrb1 18s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      bottom: -120px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(200,170,150,0.3) 0%, transparent 70%);
+      animation: floatOrb2 22s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 350px;
+      height: 350px;
+      top: 40%;
+      left: -80px;
+      background: radial-gradient(circle, rgba(160,200,180,0.3) 0%, transparent 70%);
+      animation: floatOrb3 16s ease-in-out infinite;
+    }
+
+    .orb-4 {
+      width: 300px;
+      height: 300px;
+      top: 20%;
+      right: -60px;
+      background: radial-gradient(circle, rgba(200,180,220,0.3) 0%, transparent 70%);
+      animation: floatOrb4 20s ease-in-out infinite;
+    }
+
+    .orb-5 {
+      width: 280px;
+      height: 280px;
+      bottom: 20%;
+      right: 10%;
+      background: radial-gradient(circle, rgba(180,210,200,0.28) 0%, transparent 70%);
+      animation: floatOrb5 24s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-40px, 60px) scale(1.05); }
+      66% { transform: translate(20px, 30px) scale(0.97); }
+    }
+
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(50px, -40px) scale(1.08); }
+      70% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    @keyframes floatOrb3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -60px) scale(1.1); }
+    }
+
+    @keyframes floatOrb4 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(-30px, 40px) scale(1.06); }
+      65% { transform: translate(20px, -20px) scale(0.94); }
+    }
+
+    @keyframes floatOrb5 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      45% { transform: translate(-40px, -30px) scale(1.08); }
+      75% { transform: translate(25px, 15px) scale(0.96); }
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.panel-open .container {
+      transform: translateX(-25vw);
+    }
+
+    @media (max-width: 1360px) {
+      body.panel-open .container {
+        transform: translateX(calc((50vw - 100%) / 2 - (100vw - 100%) / 2));
+      }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 56px 0 32px;
+      border-radius: 20px;
+      cursor: default;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      margin: 0 auto 20px;
+      display: block;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      background: #e8ecf1;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1a1a1a;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .name-en {
+      font-size: 16px;
+      font-weight: 400;
+      color: #bbb;
+      margin-left: 8px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: #888;
+      font-weight: 400;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: #d0d5dd;
+      margin: 28px auto;
+      border-radius: 1px;
+    }
+
+    /* ===== Info Cards ===== */
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #bbb;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+      flex-shrink: 0;
+    }
+
+    .section-title.center {
+      justify-content: center;
+      font-size: 16px;
+      color: #1a1a1a;
+      letter-spacing: 1px;
+      text-transform: none;
+      margin-bottom: 18px;
+    }
+
+    .section-title.center::before {
+      display: none;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      border: 1px solid #f0f0f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .info-card:hover {
+      transform: scale(1.025) translateY(-3px);
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.1);
+    }
+
+    .info-card.full {
+      flex: 1 1 100%;
+    }
+
+    .info-card .label {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 1px;
+    }
+
+    .info-card .value {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .info-inline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .info-inline .label {
+      margin-right: 2px;
+    }
+
+    .info-inline .value {
+      margin-right: 4px;
+    }
+
+    .info-sep {
+      color: #ddd;
+      font-size: 14px;
+      margin: 0 2px;
+    }
+
+    .tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      vertical-align: middle;
+    }
+
+    .tag {
+      background: linear-gradient(135deg, #e8f0fe 0%, #dbeafe 100%);
+      color: #4a6fa5;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    @keyframes agicampShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .agicamp-card {
+      background: linear-gradient(135deg, #fef0e8 0%, #fde0c8 30%, #fff8f0 60%, #fef0e8 100%);
+      background-size: 300% 300%;
+      animation: agicampShimmer 6s ease infinite;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+      box-shadow: 0 2px 12px rgba(200, 140, 80, 0.12);
+      border: 1px solid #f5c99a;
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .agicamp-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #fff;
+      padding: 4px;
+      box-sizing: border-box;
+    }
+
+    .agicamp-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .agicamp-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #b5694a;
+      margin-bottom: 4px;
+    }
+
+    .agicamp-desc {
+      font-size: 13px;
+      color: #c47f5a;
+      line-height: 1.4;
+    }
+
+    .motto-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .motto-tag {
+      background: linear-gradient(135deg, #fef0e8 0%, #fde0c8 50%, #fff8f0 100%);
+      color: #b5694a;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #f5c99a;
+      box-shadow: 0 2px 8px rgba(200, 140, 80, 0.12);
+      white-space: nowrap;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='18'%3E💪%3C/text%3E%3C/svg%3E") 12 12, pointer;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .motto-tag:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(200, 140, 80, 0.2);
+    }
+
+    .motto-count {
+      display: inline-block;
+      background: #b5694a;
+      color: #fff;
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 8px;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+
+    /* ===== Works ===== */
+    .section-subtitle {
+      font-size: 13px;
+      color: #bbb;
+      margin-top: -10px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .work-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 20px;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(99, 102, 241, 0.12);
+      border-color: #d8dcff;
+    }
+
+    .work-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .work-icon {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .work-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .work-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 3px;
+    }
+
+    .work-desc {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.4;
+    }
+
+    .work-arrow {
+      font-size: 18px;
+      color: #ccc;
+      flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .work-card:hover .work-arrow {
+      color: #6366f1;
+      transform: translateX(2px);
+    }
+
+    /* ===== LukeLabs ===== */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .lab-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 16px 20px;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(99, 102, 241, 0.1);
+      border-color: #d8dcff;
+    }
+
+    .lab-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef9f0 0%, #fdf0e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin: 0 auto 14px;
+    }
+
+    .lab-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+
+    .lab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .lab-tag {
+      background: #f5f5f5;
+      color: #999;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    /* ===== Contact ===== */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    a.contact-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .contact-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .wechat-trigger {
+      cursor: pointer;
+    }
+
+    .wechat-qr {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      border: 1px solid #f0f0f0;
+      z-index: 100;
+    }
+
+    .wechat-qr img {
+      width: 140px;
+      height: auto;
+      display: block;
+    }
+
+    .hero-contacts {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-contact {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 6px 14px;
+      border: 1px solid #e8e8e8;
+      text-decoration: none;
+      font-size: 13px;
+      color: #555;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    a.hero-contact:hover {
+      background: #f5f5f5;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .hc-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .hc-text {
+      white-space: nowrap;
+    }
+
+    .hero-contacts .wechat-qr {
+      bottom: calc(100% + 10px);
+      top: auto;
+    }
+
+    .wechat-trigger:hover .wechat-qr {
+      display: block;
+    }
+
+    /* ===== Chat Section ===== */
+    .chat-section {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(99, 102, 241, 0.12);
+      border: 1px solid #e8eaff;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .chat-section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(99, 102, 241, 0.18);
+    }
+
+    .chat-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid #f0f0f8;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #f8f7ff 0%, #fafafa 100%);
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .chat-header-info .chat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .chat-header-info .chat-desc {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .chat-messages {
+      padding: 20px 24px;
+      min-height: 200px;
+      max-height: 420px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #fafbfc;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: #ddd;
+      border-radius: 2px;
+    }
+
+    .message {
+      display: flex;
+      gap: 10px;
+      max-width: 90%;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+    }
+
+    .message .bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .message.bot .bubble {
+      background: #fff;
+      color: #333;
+      border: 1px solid #eee;
+      border-top-left-radius: 4px;
+    }
+
+    .message.user .bubble {
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .message .avatar-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .message.bot .avatar-small {
+    }
+
+    .message.user .avatar-small {
+    }
+
+    /* ===== Preset Questions ===== */
+    .preset-questions {
+      padding: 16px 24px;
+      border-top: 1px solid #f5f5f5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 1px solid #c7d2fe;
+      color: #4f46e5;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .preset-btn:hover {
+      background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+      color: #3730a3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ===== Input Area ===== */
+    .chat-input-area {
+      padding: 16px 24px;
+      border-top: 1px solid #f5f5f5;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid #e8e8e8;
+      border-radius: 24px;
+      padding: 10px 18px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      color: #333;
+      background: #fafbfc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: #bbb;
+      box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+    }
+
+    .chat-input::placeholder {
+      color: #c0c0c0;
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    }
+
+    .send-btn:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      transform: scale(1.05);
+    }
+
+    .send-btn:active {
+      transform: scale(0.92);
+    }
+
+    .send-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ===== Typing Indicator ===== */
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ccc;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 40px 0 20px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    /* ===== Detail Panel ===== */
+    .detail-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 50%;
+      background: transparent;
+      z-index: 98;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    body.panel-open .detail-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 50%;
+      min-width: 380px;
+      height: 100vh;
+      background: #fafbfc;
+      z-index: 99;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #eee;
+    }
+
+    body.panel-open .detail-panel {
+      transform: translateX(0);
+    }
+
+    .detail-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .detail-panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .detail-panel-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f0f0f0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #666;
+      transition: background 0.2s;
+    }
+
+    .detail-panel-close:hover {
+      background: #e0e0e0;
+    }
+
+    .detail-panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .detail-panel-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #eee;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .detail-panel-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .detail-panel-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .detail-preview {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .detail-preview iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      border: none;
+    }
+
+    .detail-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+      color: #bbb;
+    }
+
+    .detail-placeholder-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .detail-placeholder-text {
+      font-size: 14px;
+    }
+
+    /* ===== Chat in Panel ===== */
+    .detail-panel .chat-section {
+      box-shadow: none;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .detail-panel .chat-section:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .detail-panel .chat-messages {
+      flex: 1;
+      max-height: none;
+      min-height: 0;
+    }
+
+    .detail-panel-footer .preset-questions {
+      border-top: none;
+      padding: 0 0 12px 0;
+    }
+
+    .detail-panel-footer .chat-input-area {
+      padding: 0;
+    }
+
+    /* ===== Clickable Cards ===== */
+    .agicamp-card {
+      cursor: pointer;
+    }
+
+    .work-card {
+      cursor: pointer;
+    }
+
+    .lab-card {
+      cursor: pointer;
+    }
+
+    /* ===== Chat Trigger ===== */
+    .chat-trigger-section {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .chat-trigger-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .chat-trigger-section:hover .chat-trigger-avatar {
+      transform: scale(1.05);
+    }
+
+    .chat-trigger-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 24px;
+      border: none;
+      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .chat-trigger-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 16px 40px;
+      }
+
+      .hero {
+        padding: 32px 0 28px;
+      }
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 30px;
+      }
+
+      .name {
+        font-size: 24px;
+      }
+
+      .tagline {
+        font-size: 14px;
+      }
+
+      .info-inline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .info-sep {
+        display: none;
+      }
+
+      .agicamp-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px 16px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-messages {
+        padding: 16px;
+        max-height: 360px;
+      }
+
+      .preset-questions {
+        padding: 12px 16px;
+      }
+
+      .preset-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+
+      .chat-input-area {
+        padding: 12px 16px;
+      }
+
+      .message {
+        max-width: 95%;
+      }
+
+      body.panel-open .container {
+        transform: none;
+      }
+
+      .detail-overlay {
+        left: 0;
+      }
+
+      .detail-panel {
+        width: 100%;
+        min-width: 100%;
+        border-left: none;
+      }
+
+      .detail-panel-footer .preset-questions {
+        padding: 12px 16px;
+      }
+
+      .detail-panel-footer .chat-input-area {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <img class="avatar" src="avatar.jpg" alt="刘禹阔 Luke" id="avatarImg" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+      <div class="avatar" id="avatarFallback" style="display:none; align-items:center; justify-content:center; font-size:36px; font-weight:600; color:#8b95a1; letter-spacing:2px; user-select:none;">LYK</div>
+      <h1 class="name">
+        刘禹阔<span class="name-en">Luke</span>
+      </h1>
+      <p class="tagline">从大一创业，到产品负责人，在26岁成为业务负责人</p>
+      <div class="motto-wrapper">
+        <span class="motto-tag" id="mottoTag" onclick="incrementMotto()">于此刻扎根，听世界回响。<span class="motto-count" id="mottoCount">0</span></span>
+      </div>
+      <div class="hero-contacts">
+        <a class="hero-contact" href="tel:+86185002775577">
+          <span class="hc-icon">📱</span>
+          <span class="hc-text">+86 18500277577</span>
+        </a>
+        <a class="hero-contact" href="mailto:lucien.lyk@outlook.com">
+          <span class="hc-icon">✉️</span>
+          <span class="hc-text">lucien.lyk@outlook.com</span>
+        </a>
+        <div class="hero-contact wechat-trigger">
+          <span class="hc-icon">💬</span>
+          <span class="hc-text">微信</span>
+          <div class="wechat-qr"><img src="wechatcode.jpg" alt="微信二维码"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Personal Info -->
+    <section>
+      <p class="section-title center">现在正在做</p>
+      <div class="agicamp-card" onclick="openAgicampPanel()">
+        <img class="agicamp-logo" src="agicamp.webp" alt="AGICamp">
+        <div class="agicamp-body">
+          <div class="agicamp-name">AGICamp</div>
+          <div class="agicamp-desc">一个每天发现好用的 AI 应用的社区</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section>
+      <p class="section-title center">作品</p>
+      <p class="section-subtitle">把想法变成产品，让产品自己说话</p>
+      <div class="works-grid">
+        <div class="work-card" onclick="openWorkPanel('shiliu', '石榴AI', 'AI驱动的多模态对话产品', 'https://shiliu.chat', 'shiliu.png')">
+          <div class="work-icon-wrap">
+            <img class="work-icon" src="shiliu.png" alt="">
+          </div>
+          <div class="work-body">
+            <div class="work-name">石榴AI</div>
+            <div class="work-desc">AI驱动的多模态对话产品</div>
+          </div>
+          <div class="work-arrow">↗</div>
+        </div>
+        <div class="work-card" onclick="openWorkPanel('vibeknow', 'VibeKnow', '智能化知识管理工具', 'https://vibeknow.com', 'vibeknow.svg', 'vibeknow-preview.png')">
+          <div class="work-icon-wrap">
+            <img class="work-icon" src="vibeknow.svg" alt="">
+          </div>
+          <div class="work-body">
+            <div class="work-name">VibeKnow</div>
+            <div class="work-desc">智能化知识管理工具</div>
+          </div>
+          <div class="work-arrow">↗</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LukeLabs -->
+    <section>
+      <p class="section-title center">LukeLabs</p>
+      <p class="section-subtitle">这里是我做的一些实验</p>
+      <div class="labs-grid">
+        <div class="lab-card" onclick="openLabPanel('实验项目 #1')">
+          <div class="lab-icon-wrap">🔬</div>
+          <div class="lab-name">实验进行中</div>
+          <div class="lab-tags">
+            <span class="lab-tag">探索中</span>
+            <span class="lab-tag">即将上线</span>
+          </div>
+        </div>
+        <div class="lab-card" onclick="openLabPanel('实验项目 #2')">
+          <div class="lab-icon-wrap">🔬</div>
+          <div class="lab-name">实验进行中</div>
+          <div class="lab-tags">
+            <span class="lab-tag">探索中</span>
+            <span class="lab-tag">即将上线</span>
+          </div>
+        </div>
+        <div class="lab-card" onclick="openLabPanel('实验项目 #3')">
+          <div class="lab-icon-wrap">🔬</div>
+          <div class="lab-name">实验进行中</div>
+          <div class="lab-tags">
+            <span class="lab-tag">探索中</span>
+            <span class="lab-tag">即将上线</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Avatar Chat -->
+    <section>
+      <p class="section-title center">数字分身</p>
+      <div class="chat-trigger-section" onclick="openChatPanel()">
+        <img class="chat-trigger-avatar" src="avatar.jpg" alt="">
+        <button class="chat-trigger-btn">和我聊聊</button>
+      </div>
+    </section>
+
+    <div class="footer">
+      &copy; 2026 刘禹阔 Luke
+    </div>
+  </div>
+
+  <div class="detail-overlay" id="detailOverlay" onclick="closePanel()"></div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-panel-header">
+      <span class="detail-panel-title" id="detailPanelTitle"></span>
+      <button class="detail-panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="detail-panel-body" id="detailPanelBody"></div>
+    <div class="detail-panel-footer" id="detailPanelFooter"></div>
+  </div>
+
+  <script>
+    (function() {
+      var detailPanelTitle = document.getElementById('detailPanelTitle');
+      var detailPanelBody = document.getElementById('detailPanelBody');
+      var detailPanelFooter = document.getElementById('detailPanelFooter');
+      var currentPanelId = null;
+
+      function openPanel(title, bodyHTML, footerHTML, panelId) {
+        if (panelId && panelId === currentPanelId) return;
+        currentPanelId = panelId;
+        detailPanelTitle.textContent = title;
+        detailPanelBody.innerHTML = bodyHTML;
+        detailPanelFooter.innerHTML = footerHTML || '';
+        document.body.classList.add('panel-open');
+        bindChatEvents();
+      }
+
+      window.closePanel = function() {
+        currentPanelId = null;
+        document.body.classList.remove('panel-open');
+      };
+
+      document.addEventListener('click', function(e) {
+        if (!document.body.classList.contains('panel-open')) return;
+        var panel = document.getElementById('detailPanel');
+        var container = document.querySelector('.container');
+        if (!panel.contains(e.target) && !container.contains(e.target)) {
+          closePanel();
+        }
+      });
+
+      window.openAgicampPanel = function() {
+        openPanel(
+          'AGICamp',
+          '<div class="detail-preview"><iframe src="https://agicamp.com" style="width:100%;height:100%;min-height:500px;border:none;"></iframe></div>',
+          '<a class="detail-panel-btn" href="https://agicamp.com" target="_blank" rel="noopener">去官网看看</a>',
+          'agicamp'
+        );
+      };
+
+      window.openWorkPanel = function(id, name, desc, url, icon, screenshotUrl) {
+        var previewHTML;
+        if (screenshotUrl) {
+          previewHTML = '<div class="detail-preview" style="background:#fff;">' +
+              '<img src="' + screenshotUrl + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="' + name + ' 预览">' +
+            '</div>';
+        } else {
+          previewHTML = '<div class="detail-preview"><iframe src="' + url + '" style="width:100%;height:100%;min-height:450px;border:none;"></iframe></div>';
+        }
+        openPanel(
+          name,
+          previewHTML,
+          '<a class="detail-panel-btn" href="' + url + '" target="_blank" rel="noopener">访问网站</a>',
+          'work-' + id
+        );
+      };
+
+      window.openLabPanel = function(name) {
+        openPanel(
+          name,
+          '<div class="detail-placeholder">' +
+            '<div class="detail-placeholder-icon">🔬</div>' +
+            '<div class="detail-placeholder-text">更多实验内容即将上线，敬请期待</div>' +
+          '</div>',
+          '',
+          'lab-' + name
+        );
+      };
+
+      window.openChatPanel = function() {
+        openPanel(
+          'Luke 的数字分身',
+          '<div class="chat-section">' +
+            '<div class="chat-header">' +
+              '<img class="chat-avatar" src="avatar.jpg" alt="">' +
+              '<div class="chat-header-info">' +
+                '<div class="chat-name">Luke 的数字分身</div>' +
+                '<div class="chat-desc">AI 驱动的个人知识助手</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="chat-messages" id="chatMessages">' +
+              '<div class="message bot">' +
+                '<img class="avatar-small" src="avatar.jpg" alt="">' +
+                '<div class="bubble">你好！我是 Luke 的数字分身。你可以问我关于他的经历、思考方式、或者任何你好奇的事情。试试下面的问题，或者直接输入你想问的 👇</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>',
+          '<div class="preset-questions" id="presetQuestions">' +
+            '<button class="preset-btn" data-question="你好，我是刚认识你的朋友，能简单介绍一下你自己吗？">👋 简单介绍一下你自己</button>' +
+            '<button class="preset-btn" data-question="你在工作中最擅长解决什么类型的问题？">💡 你最擅长解决什么问题</button>' +
+            '<button class="preset-btn" data-question="你的终极人生目标是什么？">🎯 你的终极人生目标是什么</button>' +
+          '</div>' +
+          '<div class="chat-input-area">' +
+            '<input type="text" class="chat-input" id="chatInput" placeholder="输入你的问题..." autocomplete="off">' +
+            '<button class="send-btn" id="sendBtn">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<line x1="22" y1="2" x2="11" y2="13"></line>' +
+                '<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>' +
+              '</svg>' +
+            '</button>' +
+          '</div>',
+          'chat'
+        );
+      };
+
+      var knowledgeBase = {
+        '你好，我是刚认识你的朋友，能简单介绍一下你自己吗？': '你好，我是刘禹阔，一个出生于2000年的"长期主义实践者"。\n\n如果要用几个标签定义我自己，那就是：自驱力极强的产品经理、敢于从0到1的业务操盘手、以及一个永远觉得自己只有60分的终身学习者。\n\n我的核心信仰是：用ROI思维做产品，用科学态度做事。我的终极目标是参与到能改变世界的事业中，用科技（特别是AI）来提升生命质量。',
+
+        '我看你经历很丰富，从法语专业跨界到互联网，你是怎么做到的？': '这确实是一条充满挑战的路，但我从不给自己设限。\n\n大学读法语时，我就带着武大研究生团队创业做校园社交；毕业后，我更是"刷爆信用卡"自学产品开发，从0到1搭建了电商、医疗、智能财务等多套产研体系。\n\n我的逻辑是：学历只是起点，解决问题的能力才是核心。只要愿意付出超出常人的努力，跨界不是障碍，而是优势。',
+
+        '你目前的职业状态和未来规划是怎样的？': '我正处于职业生涯的加速期。我的路径非常清晰：\n\n短期目标：成为像雷军那样勇敢、富有社会责任感的产品/业务负责人。\n\n路径规划：产品负责人 → 业务负责人 → 创业者 → 科技投资人。\n\n核心领域：我目前优先聚焦在AI领域，希望利用AI技术解决医疗、生命质量等高社会价值的问题。',
+
+        '你在工作中最擅长解决什么类型的问题？': '我最擅长的是"在混沌中建立秩序"和"解决别人认为不可能的事"。\n\n具体来说：\n\n业务破局：比如在第一家公司，我作为实习生从0到1带社区业务，7个月做到60万营收。\n\n效率革命：比如在体测报告项目中，我利用ChatGPT输出代码，将效率提升了99%。\n\n硬核攻坚：我擅长用非正式影响力（而非职位权力）去带领团队，哪怕手底下人的工资比我高，我也能通过专业能力赢得尊重，带他们拿到结果。',
+
+        '你提到自己是"基于ROI思考的产品经理"，这具体怎么理解？': '这意味着我做任何决策，都会先问三个问题：\n\n用户价值：这件事真的解决了用户的痛点吗？\n\n商业闭环：它是否具备长期的商业价值？\n\n投入产出：我投入的时间和资源，能否换来最大的价值产出？\n\n我讨厌低效和形式主义，一切都要回归本质，用数据说话。',
+
+        '你最看重什么样的工作伙伴？': '我向往的是"同频的人"。\n\n我无法忍受的是急功近利、低效犯蠢或者只靠感觉不看数据的人。\n\n我理想中的伙伴是：有追求、心态开放、能科学做事。最好是一群财富自由且志同道合的人，在怡人的环境下，一起探索牛逼的事情，哪怕过程中有争吵，但目标一致——创造长期价值。',
+
+        '有没有什么失败的经历让你至今印象深刻？': '有，而且很多。我甚至觉得自己有点"傻"。\n\n最深刻的是在一家公司，我为了All in新事业停掉了赚钱的抖音业务，甚至刷爆信用卡补贴团队。虽然最后因为公司战略问题项目终止，我也一度迷茫。\n\n但我从不后悔，因为失败是成功的积淀。这些经历让我学会了：不要只被老板的野心吸引，而要看他是否脚踏实地；不要为了短期利益牺牲长期的成长。',
+
+        '你为什么说自己"永远只有60分"？': '因为我是一个"高潜力选手"，我对自己的要求极高。\n\n我的"60分"不是指能力，而是指心态——永远保持空杯心态，不自满。我知道自己还有很多不足，还有很多挑战没完成。这种"觉得自己不够好"的焦虑，恰恰是我不断突破自我、追求极致的动力源泉。',
+
+        '你的终极人生目标是什么？': '我希望当我走到人生尽头时，别人能这样评价我：\n\n"刘禹阔是真正为这个社会变好做出巨大贡献的人。"\n\n我想通过我的产品和事业，直接作用于个体，改善他们的生活，甚至延长寿命、探索宇宙。这听起来很大，但这就是我的"红点"——爱自己，爱万众，爱生命。'
+      };
+
+      function getGeneralReply(question) {
+        var replies = [
+          '这个问题很有意思。虽然我的知识库还没有覆盖到这个具体问题，但根据我对 Luke 的了解，他可能会从第一性原理出发来思考——先拆解问题的本质，再寻找最优解。如果你感兴趣，可以直接联系他深入聊聊。',
+          '好问题！Luke 的风格是遇到新问题先不急着给答案，而是花时间把问题本身理解透彻。这种"体系化思考"的习惯让他在面对陌生领域时也能快速找到切入点。',
+          '这个问题超出了我目前的训练范围 😄 不过 Luke 本人很乐意和新朋友交流，你可以直接问他，他会给出更有深度的回答。'
+        ];
+        return replies[Math.floor(Math.random() * replies.length)];
+      }
+
+      function addMessage(text, type) {
+        var chatMessages = document.getElementById('chatMessages');
+        if (!chatMessages) return;
+
+        var msgDiv = document.createElement('div');
+        msgDiv.className = 'message ' + type;
+
+        var avatarSmall = document.createElement('img');
+        avatarSmall.className = 'avatar-small';
+        avatarSmall.src = 'avatar.jpg';
+        avatarSmall.alt = '';
+
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = text;
+
+        if (type === 'bot') {
+          msgDiv.appendChild(avatarSmall);
+          msgDiv.appendChild(bubble);
+        } else {
+          msgDiv.appendChild(avatarSmall);
+          msgDiv.appendChild(bubble);
+        }
+
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function addTypingIndicator() {
+        var chatMessages = document.getElementById('chatMessages');
+        if (!chatMessages) return;
+
+        var typingDiv = document.createElement('div');
+        typingDiv.className = 'message bot';
+        typingDiv.id = 'typingIndicator';
+
+        var avatarSmall = document.createElement('img');
+        avatarSmall.className = 'avatar-small';
+        avatarSmall.src = 'avatar.jpg';
+        avatarSmall.alt = '';
+
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+
+        typingDiv.appendChild(avatarSmall);
+        typingDiv.appendChild(bubble);
+        chatMessages.appendChild(typingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        var indicator = document.getElementById('typingIndicator');
+        if (indicator) {
+          indicator.remove();
+        }
+      }
+
+      function handleQuestion(question) {
+        if (!question.trim()) return;
+
+        addMessage(question, 'user');
+        var chatInput = document.getElementById('chatInput');
+        if (chatInput) chatInput.value = '';
+
+        addTypingIndicator();
+
+        var delay = 800 + Math.random() * 800;
+
+        setTimeout(function() {
+          removeTypingIndicator();
+
+          var reply = knowledgeBase[question] || getGeneralReply(question);
+          addMessage(reply, 'bot');
+        }, delay);
+      }
+
+      function bindChatEvents() {
+        var sendBtn = document.getElementById('sendBtn');
+        var chatInput = document.getElementById('chatInput');
+        var presetBtns = document.querySelectorAll('#presetQuestions .preset-btn');
+
+        if (sendBtn) {
+          sendBtn.onclick = function() {
+            var input = document.getElementById('chatInput');
+            if (input) handleQuestion(input.value);
+          };
+        }
+
+        if (chatInput) {
+          chatInput.onkeydown = function(e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleQuestion(chatInput.value);
+            }
+          };
+        }
+
+        presetBtns.forEach(function(btn) {
+          btn.onclick = function() {
+            var question = btn.getAttribute('data-question');
+            handleQuestion(question);
+          };
+        });
+      }
+
+      window.incrementMotto = function() {
+        var countEl = document.getElementById('mottoCount');
+        countEl.textContent = parseInt(countEl.textContent) + 1;
+      };
+    })();
+  </script>
+</body>
+</html>
