@@ -1,0 +1,175 @@
+
+
+:root {
+  /* 品牌与中性（geektime-ui-spec 令牌） */
+  --gt-color-brand: #fa8919;
+  --gt-color-brand-pressed: #ff7900;
+  --gt-color-brand-soft: #fbf5ee;
+  --gt-color-brand-soft-pressed: #feefde;
+
+  --gt-color-text-title: #404040;
+  --gt-color-text-secondary: #888888;
+  --gt-color-text-disabled: #b2b2b2;
+  --gt-color-text-label: #6c7684;
+  --gt-color-border: #e8e8e8;
+  --gt-color-background: #f6f7fb;
+  --gt-color-surface: #ffffff;
+  --gt-color-control-disabled: #c9c9c9;
+
+  /* 语义色（只进状态，浅底深字；deep 为 12px 小字可读的加深前景） */
+  --gt-color-info: #78a4fa;
+  --gt-color-info-soft: #e8effa;
+  --gt-color-info-deep: #4e7fd0;
+  --gt-color-positive: #66cc00;
+  --gt-color-positive-soft: #ebf5ed;
+  --gt-color-positive-deep: #3f9e4c;
+  --gt-color-negative: #f55f4e;
+  --gt-color-negative-soft: #f8ebea;
+  --gt-color-negative-deep: #d9503f;
+  --gt-color-warning: #ffc030;
+  --gt-color-warning-soft: #f9f3e2;
+  --gt-color-warning-deep: #a97a17;
+
+  /* 几何与阴影（规范只允许这两种阴影） */
+  --gt-radius-card: 12px;
+  --gt-radius-dialog: 10px;
+  --gt-radius-input: 10px;
+  --gt-radius-pill: 999px;
+  --gt-shadow-card: 0 7px 30px rgba(238, 242, 245, 0.8);
+  --gt-shadow-card-hover: 0 12px 36px rgba(238, 242, 245, 1);
+  --gt-overlay-modal: rgba(0, 0, 0, 0.6);
+
+  /* 暖纸点缀（warm-paper：hero 底、空态底） */
+  --paper-cream: #fff4dc;
+  --paper-warm: #fffcf8;
+
+  --gt-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gt-color-brand);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.thanks-modal h2 {
+  margin: 8px 0 0;
+  color: var(--gt-color-text-title);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.icon-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--gt-color-border);
+  border-radius: 50%;
+  color: var(--gt-color-text-secondary);
+  background: var(--gt-color-surface);
+  font-size: 22px;
+  line-height: 1;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.icon-button:hover {
+  border-color: var(--gt-color-brand);
+  color: var(--gt-color-brand);
+  background: var(--gt-color-brand-soft);
+}
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--color);
+  animation: fall 4.8s cubic-bezier(0.16, 0.78, 0.3, 1) forwards;
+  animation-delay: var(--delay);
+  transform: rotate(var(--rotate)) scale(var(--scale));
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--gt-overlay-modal);
+  backdrop-filter: blur(8px);
+}
+.thanks-modal {
+  position: relative;
+  display: grid;
+  width: min(560px, 100%);
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--gt-color-border);
+  border-radius: var(--gt-radius-dialog);
+  background: var(--gt-color-surface);
+  box-shadow: 0 24px 80px -18px rgba(0, 0, 0, 0.28);
+  animation: modal-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.thanks-modal .icon-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+.thanks-modal h2 {
+  max-width: 450px;
+  margin-right: 42px;
+  font-size: 20px;
+}
+@keyframes fall {
+0% {
+    opacity: 1;
+    transform: translate3d(0, -10vh, 0) rotate(var(--rotate)) scale(var(--scale));
+}
+14% {
+    opacity: 1;
+}
+100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 112vh, 0) rotate(calc(var(--rotate) + 720deg)) scale(var(--scale));
+}
+}
+@keyframes modal-in {
+from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+}
+to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+}
+@media (max-width: 760px) {
+.thanks-modal {
+    padding: 24px 20px 20px;
+}
+.thanks-modal h2 {
+    margin-right: 44px;
+}
+.icon-button {
+    width: 44px;
+    height: 44px;
+}
+.modal-backdrop {
+    padding: 16px;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.thanks-modal { animation: none;
+}
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这些小家伙 · 模力工场交互模块</title>
+<link rel="stylesheet" href="./preview.css">
+<style>
+*,::before,::after { box-sizing: border-box; }
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding-block: 16px;
+  background: var(--ag-bg);
+  color: var(--ag-ink);
+  font: 14px/1.5 -apple-system, "system-ui", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+main { width: 100%; max-width: 1360px; padding: 0 24px; }
+#preview > .preview-magnetic { margin-block-end: 0; }
+button { font: inherit; }
+@media (max-width: 640px) { main { padding: 0 16px; } }
+</style>
+<main id="preview"></main>
+<script src="./preview.js"></script>
+</html>

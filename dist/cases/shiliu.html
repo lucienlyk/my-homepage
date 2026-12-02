@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用一个对话入口探索多模态输入，让素材和追问留在同一段交流里。">
+  <title>石榴 AI · Luke</title>
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+      <div class="site-shell topbar-inner">
+        <div class="nav-identity">
+          <button type="button" class="portrait-button" data-open-portrait aria-label="放大刘禹阔的头像" aria-haspopup="dialog" aria-controls="portrait-dialog">
+            <img class="portrait" src="../assets/avatar.jpg" alt="" width="1254" height="836">
+          </button>
+          <span class="nav-name"><a class="brand-mark" href="../index.html#top">刘禹阔 <span>Luke</span></a></span>
+        </div>
+        <nav class="nav-links" aria-label="主导航"><a href="../index.html#works">产品交付</a><a href="../index.html#business">业务探索</a><a href="../index.html#labs">产品探索</a><a href="../index.html#interactions">交互探索</a></nav>
+        <button class="nav-cta" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">联系我</button>
+      </div>
+    </header>
+
+      <main id="top" class="site-shell detail-page">
+        <article class="case-article" data-case-article>
+          <a class="back-link" data-case-back href="../index.html#card-shiliu">返回产品交付</a>
+          <header class="case-heading">
+            <h1>石榴 AI</h1>
+            <p class="case-lead">用一个对话入口探索多模态输入，让素材和追问留在同一段交流里。</p>
+            <div class="case-actions"><a class="btn btn-primary" href="https://shiliu.chat/" target="_blank" rel="noopener" aria-label="访问石榴 AI 官网">访问石榴 AI 官网 ↗</a></div>
+          </header>
+          <div class="work-media"><img src="../assets/shiliu-official.webp" alt="石榴 AI" loading="eager" decoding="async"></div><section class="case-block" id="part-1"><h2>输入经常先是一份素材</h2><p>用户有时会带着一份现成的素材来提问，可能还没有组织成完整的提示词。石榴 AI 的方向是把多模态输入放进一段可继续追问的对话，用户可以围绕手里的内容把问题慢慢讲清楚。</p></section><section class="case-block" id="part-2"><h2>我在作品集中留下的切口</h2><p>我把石榴 AI 收进早期作品集时，用「AI 驱动的多模态对话产品」概括这个入口。现在沿用原作品的产品定位和封面，展示当时关注的体验问题。用户怎样交出手上的素材，并在接下来的对话里继续处理它。</p></section>
+        </article>
+      </main>
+<footer class="site-shell footer" id="footer">
+  <p class="footer-slogan">顶级折腾家，灵感永动机。<span>AI 时代想法最重要，而我想法无限多。</span></p>
+  <address class="footer-contact" aria-label="联系方式">
+    <a href="tel:18500277577">18500277577</a>
+    <a href="mailto:lucien.lyk@outlook.com">lucien.lyk@outlook.com</a>
+  </address>
+  
+</footer>
+
+    <dialog class="contact-dialog" id="contact" aria-labelledby="contact-title" data-contact>
+      <div class="contact-bar">
+        <h2 id="contact-title">联系我</h2>
+        <form method="dialog"><button type="submit" aria-label="关闭联系方式" autofocus>×</button></form>
+      </div>
+      <dl class="contact-methods">
+        <div><dt>电话</dt><dd><a href="tel:18500277577">18500277577</a></dd></div>
+        <div><dt>邮箱</dt><dd><a href="mailto:lucien.lyk@outlook.com">lucien.lyk@outlook.com</a></dd></div>
+      </dl>
+    </dialog>
+<dialog class="portrait-dialog" id="portrait-dialog" aria-label="刘禹阔 Luke 的照片">
+  <form method="dialog"><button type="submit" autofocus aria-label="关闭大图">×</button></form>
+  <img src="../assets/avatar.jpg" alt="刘禹阔 Luke 的肖像" width="1254" height="836" loading="lazy">
+</dialog>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 项目工作流</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fffdfa; color: #404040; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: clamp(16px, 3vw, 40px); }
+h1 { margin: 0; font-size: clamp(20px, 3vw, 30px); font-weight: 600; }
+.workflow-scroll { margin-top: 14px; overflow-x: auto; }
+.r40-cycle{width:100%;height:auto;display:block;overflow:visible}.r40-route{fill:none;stroke:#ef7b25;stroke-width:2;stroke-dasharray:8 8;animation:r40-dash 2s linear infinite}.r40-node rect{fill:#fff;border:0;stroke:#dfdcd7;stroke-width:1}.r40-node text{font:500 18px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#404040}.r40-node .r40-n{font-size:13px;fill:#eb790b}.r40-node{animation:r40-glow 22s infinite;animation-delay:calc(var(--i)*2s)}@keyframes r40-glow{0%,8%{filter:drop-shadow(0 4px 8px #f7bc7455)}10%,100%{filter:none}}@keyframes r40-dash{to{stroke-dashoffset:-32}}.r40-loop-center{font-size:24px;font-weight:600;fill:#404040}.r40-loop-sub{font-size:17px;fill:#737373}
+.r40-cycle { min-width: 800px; }
+.r40-node[role="button"] { cursor: pointer; }
+.r40-node[role="button"]:focus-visible { outline: none; }
+.r40-node[role="button"]:focus-visible rect { stroke: #404040; stroke-width: 2; }
+.r40-cycle[data-workflow-selection] .r40-node { animation: none; }
+.r40-node[aria-pressed="true"] rect { fill: #fff4e5; stroke: #a34a16; stroke-width: 2; }
+.r40-node[aria-pressed="true"]:focus-visible rect { stroke: #a34a16; stroke-width: 3; }
+@media (prefers-reduced-motion: reduce) {
+  .r40-route, .r40-node { animation: none; }
+}
+</style>
+</head>
+<body>
+<main id="ai-workflow" aria-labelledby="ai-workflow-title">
+<h1 id="ai-workflow-title">产品设计、开发和上线一起做</h1>
+<div class="workflow-scroll" role="region" aria-label="产品执行工作流" tabindex="0">
+<svg class="r40-cycle" viewBox="0 0 1160 400" role="img" aria-label="11 个产品执行节点，复盘回流后回到用户分析"><defs><marker id="r40-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#ef7b25"/></marker></defs><path class="r40-route" d="M100 85H1050Q1130 85 1130 180Q1130 285 1050 285H100Q30 285 30 180Q30 85 100 85"/><g class="r40-node" style="--i:0" transform="translate(100,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">01</text><text text-anchor="middle" y="18">用户分析</text></g><g class="r40-node" style="--i:1" transform="translate(290,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">02</text><text text-anchor="middle" y="18">产品功能方案</text></g><g class="r40-node" style="--i:2" transform="translate(480,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">03</text><text text-anchor="middle" y="18">视觉方案与调研</text></g><g class="r40-node" style="--i:3" transform="translate(670,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">04</text><text text-anchor="middle" y="18">技术方案</text></g><g class="r40-node" style="--i:4" transform="translate(860,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">05</text><text text-anchor="middle" y="18">核心方案</text></g><g class="r40-node" style="--i:5" transform="translate(1050,85)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">06</text><text text-anchor="middle" y="18">可操作 UI</text></g><g class="r40-node" style="--i:6" transform="translate(1050.0,285)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">07</text><text text-anchor="middle" y="18">自主开发</text></g><g class="r40-node" style="--i:7" transform="translate(812.5,285)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">08</text><text text-anchor="middle" y="18">功能验收</text></g><g class="r40-node" style="--i:8" transform="translate(575.0,285)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">09</text><text text-anchor="middle" y="18">视觉交互验收</text></g><g class="r40-node" style="--i:9" transform="translate(337.5,285)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">10</text><text text-anchor="middle" y="18">发布上线</text></g><g class="r40-node" style="--i:10" transform="translate(100.0,285)"><rect x="-80" y="-34" width="160" height="68" rx="12"/><text class="r40-n" text-anchor="middle" y="-9">11</text><text text-anchor="middle" y="18">复盘与标准回流</text></g><text class="r40-loop-center" x="580" y="180" text-anchor="middle">人的判断，留在关键节点</text><text class="r40-loop-sub" x="580" y="215" text-anchor="middle">研究 · 设计 · 开发 · 验收 · 发布 · 回流</text></svg>
+</div>
+</main>
+<script>
+if (new URLSearchParams(location.search).get('embed') === '1') {
+  const workflow = document.querySelector('.r40-cycle');
+  const nodes = workflow.querySelectorAll('.r40-node');
+  let selected;
+
+  workflow.setAttribute('role', 'group');
+  nodes.forEach((node, index) => {
+    node.dataset.workflowNode = index + 1;
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', node.querySelector('text:last-child').textContent);
+    node.setAttribute('aria-pressed', 'false');
+
+    const select = () => {
+      selected?.setAttribute('aria-pressed', 'false');
+      node.setAttribute('aria-pressed', 'true');
+      workflow.dataset.workflowSelection = node.dataset.workflowNode;
+      selected = node;
+    };
+    node.addEventListener('click', select);
+    node.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select();
+      }
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+
+
+.evc[data-v-experimentvotecard] {
+  --wf-orange: #f2511b;
+  --wf-orange-deep: #e03e0b;
+  --wf-ink: #1f2937;
+  --wf-gray: #4b5563;
+  --wf-gray-lt: #8a93a3;
+  --wf-gray-faint: #b6bcc8;
+  --wf-line: #edeff2;
+  --wf-surface: #ffffff;
+  --wf-warm-head: #fbf7f2;
+  --wf-warm-hover-2: #fff7f3;
+  --wf-chip-orange-bg: #ffe9de;
+  --wf-grad-cta: linear-gradient(180deg, #ff6a2b, #f0480f);
+  --wf-grad-bar: linear-gradient(90deg, #ffb23e, #ff8a50 55%, #f2511b);
+  --wf-shadow-cta: 0 8px 20px rgba(242, 81, 27, 0.3);
+  --wf-pop: cubic-bezier(0.2, 1.4, 0.35, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--wf-surface);
+  border: 1px solid var(--wf-line);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 44px rgba(31, 41, 55, 0.08);
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--wf-ink);
+  overflow: hidden;
+}
+.evc-inner[data-v-experimentvotecard] {
+  position: relative;
+}
+.evc-head[data-v-experimentvotecard] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.evc-title[data-v-experimentvotecard] {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+.evc-participants[data-v-experimentvotecard] {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wf-gray);
+  white-space: nowrap;
+}
+.evc-participants b[data-v-experimentvotecard] {
+  color: var(--wf-orange-deep);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 弹幕 ===== */
+.evc-barrage-wrap[data-v-experimentvotecard] {
+  margin-bottom: 14px;
+}
+.evc-barrage[data-v-experimentvotecard] {
+  position: relative;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--wf-line);
+  background: linear-gradient(180deg, #fffdfb, #fbf7f2);
+}
+.evc-pill[data-v-experimentvotecard] {
+  position: absolute;
+  left: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  max-width: 232px;
+  padding: 5px 11px;
+  border: 1px solid var(--wf-line);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--wf-gray);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -16px rgba(31, 41, 55, 0.55);
+  z-index: 1;
+  will-change: transform, opacity;
+  animation-name: feedback-marquee-experimentvotecard;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+.evc-pill.is-yes[data-v-experimentvotecard] {
+  border-color: #f6d9c6;
+  background: var(--wf-warm-head);
+}
+.evc-pill .evc-dot[data-v-experimentvotecard] {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--wf-gray-faint);
+}
+.evc-pill.is-yes .evc-dot[data-v-experimentvotecard] {
+  background: var(--wf-orange);
+}
+.evc-pill-reason[data-v-experimentvotecard] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evc-pill-count[data-v-experimentvotecard] {
+  color: var(--wf-gray);
+  font-variant-numeric: tabular-nums;
+}
+.evc-pill.is-yes .evc-pill-count[data-v-experimentvotecard] {
+  color: var(--wf-orange-deep);
+}
+
+/* 已投:实心标记(再点取消,仍可点) */
+.evc-pill.is-voted[data-v-experimentvotecard] {
+  cursor: pointer;
+  border-color: var(--wf-orange);
+  background: var(--wf-chip-orange-bg);
+  color: var(--wf-orange-deep);
+}
+.evc-pill.is-voted .evc-dot[data-v-experimentvotecard] {
+  background: var(--wf-orange-deep);
+}
+.evc-pill.is-voted .evc-pill-count[data-v-experimentvotecard] {
+  color: var(--wf-orange-deep);
+}
+
+/* ===== 进度条 ===== */
+.evc-bar[data-v-experimentvotecard] {
+  display: flex;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: var(--wf-line);
+}
+.evc-bar-yes[data-v-experimentvotecard] {
+  /* flex:none + 自身百分比宽度,不被「存疑」一侧挤窄;存疑=0(看好100%)时占满整条 */
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--wf-grad-bar);
+  display: flex;
+  align-items: center;
+  padding-left: 13px;
+  color: #5a2a0c;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: width 0.45s var(--wf-pop);
+}
+.evc-bar-no[data-v-experimentvotecard] {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 13px;
+  color: var(--wf-gray);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ===== 投票按钮 ===== */
+.evc-actions[data-v-experimentvotecard] {
+  display: flex;
+  gap: 10px;
+}
+.evc-act[data-v-experimentvotecard] {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1.5px solid var(--wf-line);
+  background: var(--wf-surface);
+  color: var(--wf-gray);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.16s;
+  white-space: nowrap;
+}
+.evc-act[data-v-experimentvotecard]:hover {
+  border-color: var(--wf-orange);
+  color: var(--wf-orange);
+  background: var(--wf-warm-hover-2);
+}
+.evc-act--yes.is-on[data-v-experimentvotecard] {
+  border-color: transparent;
+  background: var(--wf-grad-cta);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(242, 81, 27, 0.28);
+}
+.evc-act--no.is-on[data-v-experimentvotecard] {
+  border-color: transparent;
+  background: var(--wf-ink);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22);
+}
+
+/* ===== 理由选择弹窗(teleport 到 body,覆盖在页面之上,不撑开卡片/右栏) ===== */
+.evc-modal[data-v-experimentvotecard] {
+  --wf-orange: #f2511b;
+  --wf-orange-deep: #e03e0b;
+  --wf-ink: #1f2937;
+  --wf-gray: #4b5563;
+  --wf-gray-lt: #8a93a3;
+  --wf-line: #edeff2;
+  --wf-surface: #ffffff;
+  --wf-warm-head: #fbf7f2;
+  --wf-chip-orange-bg: #ffe9de;
+  --wf-grad-cta: linear-gradient(180deg, #ff6a2b, #f0480f);
+  --wf-shadow-cta: 0 8px 20px rgba(242, 81, 27, 0.3);
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(31, 41, 55, 0.42);
+  animation: evc-fade-experimentvotecard 0.18s ease both;
+  font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.evc-modal-card[data-v-experimentvotecard] {
+  width: 100%;
+  max-width: 380px;
+  background: var(--wf-surface);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 30px 80px -24px rgba(31, 41, 55, 0.55);
+  animation: wf-pop-in-experimentvotecard 0.24s ease both;
+  color: var(--wf-ink);
+}
+.evc-modal-head[data-v-experimentvotecard] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.evc-modal-title[data-v-experimentvotecard] {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wf-gray);
+}
+.evc-modal-close[data-v-experimentvotecard] {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 999px;
+  background: var(--wf-warm-head);
+  color: var(--wf-gray-lt);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.16s;
+}
+.evc-modal-close[data-v-experimentvotecard]:hover {
+  color: var(--wf-orange-deep);
+}
+.evc-reasons[data-v-experimentvotecard] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.evc-reason[data-v-experimentvotecard] {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--wf-gray);
+  background: var(--wf-surface);
+  border: 1.5px solid var(--wf-line);
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.evc-reason.is-on[data-v-experimentvotecard] {
+  font-weight: 700;
+  color: var(--wf-orange-deep);
+  background: var(--wf-chip-orange-bg);
+  border-color: var(--wf-orange);
+}
+.evc-reason.is-voted[data-v-experimentvotecard] {
+  cursor: default;
+  opacity: 0.6;
+}
+.evc-custom[data-v-experimentvotecard] {
+  display: flex;
+  align-items: center;
+  background: var(--wf-surface);
+  border: 1.5px solid var(--wf-line);
+  border-radius: 10px;
+  padding: 0 4px 0 13px;
+  margin-bottom: 12px;
+}
+.evc-custom input[data-v-experimentvotecard] {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--wf-ink);
+  padding: 10px 4px;
+}
+.evc-confirm[data-v-experimentvotecard] {
+  width: 100%;
+  border: none;
+  background: var(--wf-grad-cta);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 14px;
+  padding: 11px;
+  border-radius: 11px;
+  cursor: pointer;
+  box-shadow: var(--wf-shadow-cta);
+  transition: transform 0.16s;
+}
+.evc-confirm[data-v-experimentvotecard]:hover {
+  transform: translateY(-1px);
+}
+
+/* ===== 全屏彩带撒花(teleport 到 body,从屏幕顶部落下) ===== */
+.evc-rain-layer[data-v-experimentvotecard] {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.evc-rain-piece[data-v-experimentvotecard] {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--color);
+  transform: rotate(var(--rotate)) scale(var(--scale));
+  animation: evc-fall-experimentvotecard 4.8s cubic-bezier(0.16, 0.78, 0.3, 1) forwards;
+  animation-delay: var(--delay);
+}
+@keyframes wf-pop-in-experimentvotecard {
+0% { opacity: 0; transform: translateY(8px) scale(0.98);
+}
+100% { opacity: 1; transform: translateY(0) scale(1);
+}
+}
+@keyframes evc-fade-experimentvotecard {
+from { opacity: 0;
+}
+to { opacity: 1;
+}
+}
+@keyframes feedback-marquee-experimentvotecard {
+0% { opacity: 0; transform: translateX(42px);
+}
+4% { opacity: 1;
+}
+92% { opacity: 1;
+}
+100% { opacity: 0; transform: translateX(calc(-440px - 100%));
+}
+}
+@keyframes evc-fall-experimentvotecard {
+0% { opacity: 1; transform: translate3d(0, -10vh, 0) rotate(var(--rotate)) scale(var(--scale));
+}
+14% { opacity: 1;
+}
+100% { opacity: 0; transform: translate3d(var(--drift), 112vh, 0) rotate(calc(var(--rotate) + 720deg)) scale(var(--scale));
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.evc-pill[data-v-experimentvotecard],
+  .evc-rain-piece[data-v-experimentvotecard] {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+}
+}

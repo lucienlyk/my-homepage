@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="让主办方维护一次活动资料，追踪不同平台的发布、改期和回查结果。">
+  <title>活动多平台管理 CLI · Luke</title>
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+
+    <header class="topbar">
+      <div class="site-shell topbar-inner">
+        <div class="nav-identity">
+          <button type="button" class="portrait-button" data-open-portrait aria-label="放大刘禹阔的头像" aria-haspopup="dialog" aria-controls="portrait-dialog">
+            <img class="portrait" src="../assets/avatar.jpg" alt="" width="1254" height="836">
+          </button>
+          <span class="nav-name"><a class="brand-mark" href="../index.html#top">刘禹阔 <span>Luke</span></a></span>
+        </div>
+        <nav class="nav-links" aria-label="主导航"><a href="../index.html#works">产品交付</a><a href="../index.html#business">业务探索</a><a href="../index.html#labs">产品探索</a><a href="../index.html#interactions">交互探索</a></nav>
+        <button class="nav-cta" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">联系我</button>
+      </div>
+    </header>
+
+      <main id="top" class="site-shell detail-page">
+        <article class="case-article" data-case-article>
+          <a class="back-link" data-case-back href="../index.html?product=event-cli">返回产品探索</a>
+          <header class="case-heading">
+            <h1>活动多平台管理 CLI</h1>
+            <p class="case-lead">让主办方维护一次活动资料，追踪不同平台的发布、改期和回查结果。</p>
+            
+          </header>
+          <div class="flow-art"><ol aria-label="产品设想流程"><li>维护一份活动</li><li>按平台同步</li><li>核对发布和改期</li></ol></div><section class="case-block" id="part-1"><h2>一次改期要同步到哪里</h2><p>主办者往往在多个地方发布一场活动，改时间或地点时还要逐个核对。在这个设想里，CLI 是主办者维护活动、把资料同步到已授权平台的工作入口。</p></section><section class="case-block" id="part-2"><h2>一份活动资料，各平台各有状态</h2><p>先维护统一的活动信息，根据平台规则创建草稿或提交发布。保存平台记录的对应关系，区分等待审核、公开和更新成功。改期后复查同一场活动的更新时间和页面内容，遇到未确认结果时先查回状态。报名与到场状态也根据平台提供的能力记录。</p></section><section class="case-block" id="part-3"><h2>准备怎样衡量</h2><p>把进入同一试点且符合条件的活动作为分母，其中在指定平台完成目标发布、做过一次更新并可以核对两次结果的活动作为分子。同步记录手工操作时长，以及因失败或信息不一致需要补处理的活动。</p></section><section class="case-block" id="part-4"><h2>从一处真实授权开始</h2><p>当前为产品设想。先在一个明确授权的平台走完草稿、发布、改期和回查，再用第二个平台检验字段及审核差异。若主办者总要手动重做、状态经常和平台不一致，或者改期后的核对仍更慢，多平台自动化就没有达到预期。</p></section><section class="case-block"><h2>相关活动探索</h2><ul><li><a href="event-design-agent.html">活动设计 Agent</a></li><li><a href="event-copying.html">活动现场「抄作业」</a></li></ul></section>
+        </article>
+      </main>
+<footer class="site-shell footer" id="footer">
+  <p class="footer-slogan">顶级折腾家，灵感永动机。<span>AI 时代想法最重要，而我想法无限多。</span></p>
+  <address class="footer-contact" aria-label="联系方式">
+    <a href="tel:18500277577">18500277577</a>
+    <a href="mailto:lucien.lyk@outlook.com">lucien.lyk@outlook.com</a>
+  </address>
+  
+</footer>
+
+    <dialog class="contact-dialog" id="contact" aria-labelledby="contact-title" data-contact>
+      <div class="contact-bar">
+        <h2 id="contact-title">联系我</h2>
+        <form method="dialog"><button type="submit" aria-label="关闭联系方式" autofocus>×</button></form>
+      </div>
+      <dl class="contact-methods">
+        <div><dt>电话</dt><dd><a href="tel:18500277577">18500277577</a></dd></div>
+        <div><dt>邮箱</dt><dd><a href="mailto:lucien.lyk@outlook.com">lucien.lyk@outlook.com</a></dd></div>
+      </dl>
+    </dialog>
+<dialog class="portrait-dialog" id="portrait-dialog" aria-label="刘禹阔 Luke 的照片">
+  <form method="dialog"><button type="submit" autofocus aria-label="关闭大图">×</button></form>
+  <img src="../assets/avatar.jpg" alt="刘禹阔 Luke 的肖像" width="1254" height="836" loading="lazy">
+</dialog>
+</body>
+</html>

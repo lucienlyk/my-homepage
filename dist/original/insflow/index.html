@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>启发涌现 InsFlow · 原首屏</title>
+  <script>
+    document.documentElement.toggleAttribute(
+      "data-insflow-embed",
+      new URLSearchParams(window.location.search).get("embed") === "1"
+    );
+  </script>
+  <link rel="stylesheet" href="landing.css">
+  <style>
+    [data-insflow-embed] .landing-header { display: none; }
+    .landing-hero--community .community-visual {
+      --replay-composer-top: 77.1%;
+      --replay-composer-height: 48px;
+      --replay-send-size: 38px;
+    }
+    .landing-hero--community .community-visual .landing-composer {
+      top: var(--replay-composer-top);
+      height: var(--replay-composer-height);
+      padding: 4px 4px 4px 12px;
+    }
+    .landing-hero--community .community-visual .landing-composer input {
+      flex: 1;
+      padding-inline: 8px;
+    }
+    .landing-hero--community .community-visual .landing-composer button {
+      width: var(--replay-send-size);
+      height: var(--replay-send-size);
+      flex: 0 0 var(--replay-send-size);
+    }
+    .landing-hero--community .hero-quick-prompts {
+      top: calc(var(--replay-composer-top) + var(--replay-composer-height) + 6px);
+    }
+    @media (min-width:641px) {
+      .landing-hero--community { padding-block: 11px 16px; }
+      .landing-hero--community .community-title {
+        font-size: clamp(84px, calc(var(--replay-height, 680px) * .21), 180px) !important;
+      }
+      .landing-hero--community .community-visual {
+        width: min(94%, calc((var(--replay-height, 680px) - 158px) * 1.5));
+        margin: -38px auto 0;
+      }
+      .landing-hero--community .community-badge--plus {
+        left: max(-10%, calc((100% - 100vw) / 2 + 16px));
+      }
+      .landing-hero--community .community-badge--forward {
+        right: max(-19%, calc((100% - 100vw) / 2 + 16px));
+      }
+      .landing-hero--community .hero-quick-prompts {
+        inset-inline: 3%;
+        width: 94%;
+        justify-content: safe center;
+      }
+      .landing-hero--community .community-positioning { margin-top: 13px; }
+    }
+    @media (max-width:640px) {
+      .landing-hero--community .community-visual {
+        --replay-composer-top: 73%;
+        --replay-composer-height: 44px;
+        --replay-send-size: 34px;
+        width: 100%;
+        margin-inline: auto;
+      }
+      .landing-hero--community .community-positioning { margin-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+<main class="landing-page" data-theme="violet-ai-light"><header class="landing-header"><a aria-current="page" href="./" class="router-link-active router-link-exact-active landing-brand" aria-label="InsFlow 首页"><span class="brand-word" aria-label="InsFlow"><span aria-hidden="true">Ins</span><span class="brand-flow" aria-hidden="true">Flow</span></span></a><nav class="landing-nav" aria-label="落地页导航"><a href="https://insflow.agicamp.com/#solve-problems" target="_blank" rel="noopener">好启发，低成本</a><a href="https://insflow.agicamp.com/#human-ai" target="_blank" rel="noopener">先想好，再做好</a><a href="https://insflow.agicamp.com/#recommended-plays" target="_blank" rel="noopener">推荐玩法</a></nav><div class="landing-header-actions"><a href="https://insflow.agicamp.com/waitlist?source=header" target="_blank" rel="noopener" class="landing-enter"> 立即涌现 <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></a></div></header><section class="landing-hero landing-hero--community" aria-labelledby="landing-title"><div class="landing-hero-inner"><h1 id="landing-title" class="community-title"><span>启发涌现</span></h1><div class="community-visual"><img src="/original/insflow/insflow-community-hero-v5.png" alt="人与 InsFlow 人工智能伙伴围绕真实问题共同产生启发" fetchpriority="high"><div class="community-badge community-badge--value"><span aria-hidden="true">✦</span>哇！这个太有价值了！ </div><div class="community-badge community-badge--plus"><span class="badge-people" aria-hidden="true"></span>启发+1 </div><div class="community-badge community-badge--spark"><span aria-hidden="true">✓</span>灵感爆发！ </div><div class="community-badge community-badge--forward"><span aria-hidden="true">♥</span>一起加油把它落地吧！ </div><!--[--><button type="button" class="hero-voice--left-robot hero-voice" aria-label="资料型伙伴：先找那些用了 AI 又退回人工的案例。失败原因，往往比成功经验更快暴露真正卡点。"><span class="hero-voice-bubble" role="tooltip"><strong>资料型伙伴</strong> 先找那些用了 AI 又退回人工的案例。失败原因，往往比成功经验更快暴露真正卡点。</span></button><button type="button" class="hero-voice--blue-human hero-voice" aria-label="产品视角：别先问 AI 能做什么。找用户每天还在用笨办法重复做的事，那里才是最好的入口。"><span class="hero-voice-bubble" role="tooltip"><strong>产品视角</strong> 别先问 AI 能做什么。找用户每天还在用笨办法重复做的事，那里才是最好的入口。</span></button><button type="button" class="hero-voice--white-human hero-voice" aria-label="评审视角：成功标准别只看省了多少时间。如果结果不能被信任，每快一秒都可能在放大风险。"><span class="hero-voice-bubble" role="tooltip"><strong>评审视角</strong> 成功标准别只看省了多少时间。如果结果不能被信任，每快一秒都可能在放大风险。</span></button><button type="button" class="hero-voice--yellow-human hero-voice" aria-label="用户视角：用户说想要，不等于真的会用。让他拿真实任务当场试，看他会不会主动回来用第二次。"><span class="hero-voice-bubble" role="tooltip"><strong>用户视角</strong> 用户说想要，不等于真的会用。让他拿真实任务当场试，看他会不会主动回来用第二次。</span></button><button type="button" class="hero-voice--green-human hero-voice" aria-label="场景视角：同一种 AI 能力，换到数据更全、责任更清楚的环节，落地难度可能差十倍。先换场景，不一定换模型。"><span class="hero-voice-bubble" role="tooltip"><strong>场景视角</strong> 同一种 AI 能力，换到数据更全、责任更清楚的环节，落地难度可能差十倍。先换场景，不一定换模型。</span></button><button type="button" class="hero-voice--mascot hero-voice" aria-label="InsFlow 伙伴：两个方向都说得通，就别继续争论。各做一个一小时能跑的版本，让真实反馈替我们选。"><span class="hero-voice-bubble" role="tooltip"><strong>InsFlow 伙伴</strong> 两个方向都说得通，就别继续争论。各做一个一小时能跑的版本，让真实反馈替我们选。</span></button><button type="button" class="hero-voice--right-robot hero-voice" aria-label="执行型伙伴：先保留人工兜底，再让 AI 一段段接管流程。这样第一版不用等到百分之百正确才上线。"><span class="hero-voice-bubble" role="tooltip"><strong>执行型伙伴</strong> 先保留人工兜底，再让 AI 一段段接管流程。这样第一版不用等到百分之百正确才上线。</span></button><button type="button" class="hero-voice--right-human hero-voice" aria-label="迭代视角：最值得记录的不是答案，而是你为什么接受或拒绝它。这个判断会让下一次启发更懂你。"><span class="hero-voice-bubble" role="tooltip"><strong>迭代视角</strong> 最值得记录的不是答案，而是你为什么接受或拒绝它。这个判断会让下一次启发更懂你。</span></button><!--]--><form class="landing-composer"><label class="sr-only" for="landing-focus">说说你的卡点或遇到的挑战</label><input id="landing-focus" value="" name="focus" type="text" placeholder="说说你的卡点或遇到的挑战…"><button type="submit" aria-label="带着当前卡点加入候选名单"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></button></form><div class="hero-quick-prompts" aria-label="快捷提问"><!--[--><button type="button">这个热点怎么蹭</button><button type="button">文案怎么改成人话</button><button type="button">怎么策划好这次活动</button><button type="button">这个场景AI能不能落地</button><!--]--></div></div><p class="community-positioning"> 一个人类 × AI 共同参与的社区，以互相贡献可落地的高价值启发为目标 </p></div></section></main>
+<script>
+  const composer = document.querySelector(".landing-composer");
+  const input = composer.querySelector("input");
+  for (const button of document.querySelectorAll(".hero-quick-prompts button")) {
+    button.addEventListener("click", () => {
+      input.value = button.textContent.trim();
+      input.focus();
+    });
+  }
+  composer.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.open("https://insflow.agicamp.com/waitlist?source=landing-composer", "_blank", "noopener");
+  });
+</script>
+</body>
+</html>

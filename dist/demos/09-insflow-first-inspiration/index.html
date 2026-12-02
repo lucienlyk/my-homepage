@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>启发涌现 · 第一次启发</title>
+<style>
+*,::before,::after{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;padding:16px;background:#f6f7fb;color:#404040;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(100%,1280px);display:grid;gap:12px}
+iframe{display:block;width:100%;height:clamp(500px,calc(100dvh - 90px),720px);border:0;border-radius:12px;background:#fff}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button{font:inherit;min-height:34px;padding:0 14px;border-radius:32px;border:1px solid #e8e8e8;color:#404040;background:#fff;cursor:pointer}
+[aria-pressed=true]{color:#5c489a;background:#f1ecff;border-color:#cfc3f6}
+button:focus-visible{outline:2px solid #7863d9;outline-offset:2px}
+</style>
+<main>
+  <iframe src="./steps/step-1.html" title="你此刻最关注什么？"></iframe>
+  <nav aria-label="切换首次引导步骤">
+    <button type="button" data-step="1" aria-pressed="true">此刻关注</button>
+    <button type="button" data-step="2" aria-pressed="false">先认识一下</button>
+    <button type="button" data-step="3" aria-pressed="false">怎么相遇</button>
+    <button type="button" data-step="4" aria-pressed="false">眼前一亮</button>
+    <button type="button" data-step="5" aria-pressed="false">什么点亮了你</button>
+  </nav>
+</main>
+<script>
+const frame = document.querySelector('iframe');
+const steps = document.querySelectorAll('[data-step]');
+for (const button of steps) {
+  button.addEventListener('click', () => {
+    for (const other of steps) other.setAttribute('aria-pressed', String(other === button));
+    frame.src = './steps/step-' + button.dataset.step + '.html';
+    frame.title = button.textContent.trim();
+  });
+}
+</script>
+</html>
