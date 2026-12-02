@@ -1,0 +1,7 @@
+{
+  "name": "luke-personal-site",
+  "private": true,
+  "scripts": { "build": "node scenes/bundle.mjs && python3 build.py", "start": "node server.mjs" },
+  "dependencies": { "three": "0.170.0", "matter-js": "0.20.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

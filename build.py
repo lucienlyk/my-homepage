@@ -1,4 +1,5 @@
 from html import escape
+from scenes.layout import opening, street
 import json
 from os import getenv
 from pathlib import Path
@@ -142,7 +143,12 @@ def footer_background():
             f'<span class="footer-star{glow}" style="--star-x:{x}%;--star-y:{y}%;'
             f'--star-size:{size}px;--star-duration:{duration}s;--star-delay:{delay}s"></span>'
         )
-    return '\n  <div class="footer-ambient" aria-hidden="true">' + "".join(points) + "</div>"
+    return '\n  <div class="footer-ambient" aria-hidden="true">' + "".join(points) + '</div><canvas class="idea-tide" aria-hidden="true"></canvas>'
+
+
+def studio_assets():
+    return '\n  <link rel="icon" href="assets/avatar.jpg"><link rel="stylesheet" href="studio/studio.css"><script type="module" src="studio/main.js"></script>'
+
 
 def page(title, css_base, home_base, body, description="", *, animated_footer=False):
     return f"""<!doctype html>
@@ -153,7 +159,7 @@ def page(title, css_base, home_base, body, description="", *, animated_footer=Fa
   <meta name="description" content="{clean(description)}">
   <title>{clean(title)}</title>
   <link rel="stylesheet" href="{css_base}site.css">
-  <script src="{css_base}site.js" defer></script>
+  <script src="{css_base}site.js" defer></script>{studio_assets() if animated_footer else ""}
 </head>
 <body>
 {header(home_base, css_base)}
@@ -209,62 +215,6 @@ def card(case, style, with_media=False, name=None, anchor=None):
       </div>{arrow() if with_media else ""}
     </a>"""
 
-def intro():
-    scenes = (
-        ("做产品", "我做产品", "跑通用户心智，体验丝滑，拉高用户价值与业务价值。", "works"),
-        ("做业务", "我做创新业务", "拆解关键假设，用最小成本验证高风险项。先胜而后求战。", "business"),
-        ("用 AI", "我用 AI ", "不做重复事儿，建立可产生复利的循环与迁移能力。", "tour-methods"),
-    )
-    selectors = "".join(
-        f'<button type="button" data-attitude="{index}" data-lead="{lead}" data-phrase="{phrase}" '
-        f'data-href="#{anchor}" aria-pressed="{"true" if index == 0 else "false"}">{label}</button>'
-        for index, (label, lead, phrase, anchor) in enumerate(scenes)
-    )
-    reserve = "".join(
-        f'<span class="intro-reserve" aria-hidden="true"><span class="intro-ink">在意的是 {phrase}'
-        '<span class="intro-caret"></span></span></span>'
-        for _, _, phrase, _ in scenes
-    )
-    bands = 18
-    offsets = "".join(
-        f'<feOffset in="SourceGraphic" dx="0" x="0" y="{i / bands:.7f}" width="1" '
-        f'height="{1 / bands + .0001:.7f}" result="band-{i}"/>'
-        for i in range(bands)
-    )
-    merged = "".join(f'<feMergeNode in="band-{i}"/>' for i in range(bands))
-    return f"""
-    <section class="intro" aria-label="作品演示" data-intro>
-      <div class="intro-stage" data-intro-stage data-scene="0">
-        <svg class="intro-filters" width="0" height="0" aria-hidden="true" focusable="false">
-          <defs><filter id="intro-slices" x="0" y="0" width="1" height="1"
-            filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-            {offsets}<feMerge>{merged}</feMerge>
-          </filter></defs>
-        </svg>
-        <div class="intro-media" data-intro-media>
-          <div class="intro-scene" data-intro-shot="0">
-            <iframe class="intro-creator" src="demos/07-meet-creator-stage/index.html" title="创作者舞台：用作品，建立你的个人品牌"></iframe>
-          </div>
-          <div class="intro-scene" data-intro-shot="1" hidden inert>
-            <iframe class="intro-insflow" src="original/insflow/index.html?embed=1" title="启发涌现 InsFlow 互动首屏"></iframe>
-          </div>
-          <div class="intro-scene" data-intro-shot="2" hidden inert>
-            <iframe class="intro-workflow" data-src="demos/ai-workflow/index.html?embed=1" title="产品设计、开发和上线一起做"></iframe>
-          </div>
-        </div>
-        <div class="intro-typewriter">
-          <a class="intro-statement" href="#works" data-intro-copy aria-label="{scenes[0][1]}在意的是{scenes[0][2]}">
-            <span class="intro-lead"><span data-type-lead>{scenes[0][1]}</span></span>
-            <span class="intro-words">
-              {reserve}
-              <span class="intro-line"><span class="intro-ink">在意的是 <span data-typed>{scenes[0][2]}</span><span class="intro-caret" aria-hidden="true"></span></span></span>
-            </span>
-          </a>
-        </div>
-        <div class="intro-selectors" role="group" aria-label="首屏画面">{selectors}</div>
-      </div>
-    </section>"""
-
 def feedback():
     remarks = (
         ("项目推进", "在你这个年纪有这样的项目管理能力，非常厉害。"),
@@ -293,15 +243,16 @@ def feedback():
 def section_head(anchor, title):
     return f'<header class="section-head"><h2 id="{anchor}-title">{title}</h2></header>'
 
-def history_section():
-    achievements = (
+ACHIEVEMENTS = (
         ("社区服务业务", "毛利 <strong>80%</strong>，亲自带队跑通所有关键卡点，0-1 到规模化，<strong>60 万 GMV</strong>。"),
         ("数字人录课", "从 0 到 1 构建产品，签下数家绝对头部客户。产品能力引发行业内跟随，某头部大厂 1:1 复刻产品。整体营收达<strong>数千万级</strong>，单个头部客户年贡献 <strong>400 万+</strong>。"),
         ("社区探索", "超级个体形式探索业务和产品，提出极客 Labs、启发涌现概念。仅有想法时邀请 <strong>50+</strong> 各行业大佬共建，0 成本获取 <strong>300+</strong> 种子用户，裂变系数达 <strong>50%</strong>。"),
     )
+
+def history_section():
     cards = "".join(
         f'<article class="history-card"><h3 class="work-name">{title}</h3><p>{description}</p></article>'
-        for title, description in achievements
+        for title, description in ACHIEVEMENTS
     )
     return f"""
     <section class="section" id="history" aria-labelledby="history-title">
@@ -382,38 +333,6 @@ def product_section():
           <div class="rail-track" data-rail-track>{"".join(cards)}</div>
         </div>
       </div>
-    </section>"""
-
-def demo_card(demo):
-    identifier, title, _, _ = demo
-    asset = f"assets/preview/{identifier}"
-    height = 800 if identifier in {"ai-workflow", "ai-method", "08-insflow-case-arc"} else 660
-    return f"""<a class="tour-item" href="interactions/{identifier}.html" id="canvas-{identifier}" data-tour-item>
-        <div class="tour-preview" style="--clip-ratio:1000 / {height}">
-          <img src="{asset}.webp" alt="" width="1000" height="{height}" loading="lazy" decoding="async">
-          <video data-tour-clip data-src="{asset}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-        </div>
-        <div class="tour-caption"><h4>{title}</h4>{arrow()}</div>
-    </a>"""
-
-def interaction_section():
-    sections = []
-    controls = []
-    for key, name, identifiers in TOUR_GROUPS:
-        cards = [demo_card(UNITS[identifier]) for identifier in identifiers]
-        packed = key in {"agicamp", "events", "insflow"}
-        layout = ("tour-items tour-items-featured" if packed else "tour-items")
-        items = cards[0] + '<div class="tour-support">' + "".join(cards[1:]) + '</div>' if packed else "".join(cards)
-        sections.append(f"""<section class="tour-group" id="tour-{key}" aria-labelledby="tour-{key}-title">
-            <h3 id="tour-{key}-title">{name}</h3>
-            <div class="{layout}">{items}</div>
-          </section>""")
-        controls.append(f'<a href="#tour-{key}">{name}</a>')
-    return f"""
-    <section class="section gallery" id="interactions" aria-labelledby="interactions-title" data-gallery>
-      <div class="tour-bar"><h2 id="interactions-title">交互探索</h2></div>
-      <nav class="tour-nav" aria-label="交互项目">{"".join(controls)}</nav>
-      <div class="tour-board">{"".join(sections)}</div>
     </section>"""
 
 def demo_experience(identifier, case_id):
@@ -523,7 +442,7 @@ def build():
         if not case.get("blocks"):
             raise ValueError(f"No details for {key}")
         write(DIST / "cases" / (key + ".html"), page(case["title"] + " · Luke", "../", "../index.html", article(case), case["summary"]))
-    home = "".join([intro(), feedback(), history_section(), work_section(), business_section(), product_section(), interaction_section()])
+    home = "".join([opening(ACHIEVEMENTS, DELIVERY_NAMES), feedback(), history_section(), work_section(), business_section(), product_section(), street(TOUR_GROUPS, UNITS)])
     dialog = """
       <dialog class="case-drawer" aria-labelledby="drawer-title">
         <div class="drawer-bar">
@@ -538,6 +457,8 @@ def build():
         write(DIST / "interactions" / (demo[0] + ".html"), page(demo[1] + " · Luke", "../", "../index.html", demo_page(demo), demo[3]))
     for name in ("site.css", "site.js", "business-paths.js"):
         copyfile(ROOT / name, DIST / name)
+    (DIST / "studio").mkdir(exist_ok=True)
+    copyfile(ROOT / "scenes" / "studio.css", DIST / "studio" / "studio.css")
     print(f"Built {len(CASES)} cases, {len(DEMOS)} interactions.")
 
 if __name__ == "__main__":

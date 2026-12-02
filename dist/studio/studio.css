@@ -1,0 +1,515 @@
+.night-stage,
+.street-art {
+  --edge: #9b9283;
+  position: relative;
+  isolation: isolate;
+}
+.night-stage {
+  display: grid;
+  grid-template-columns: minmax(235px, 25%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: radial-gradient(ellipse at 69% 45%, #3a403e 0, #252c2c 43%, #1a2022 78%);
+  color: #f6ecda;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0 26px;
+  min-height: 500px;
+  height: min(690px, calc(100svh - 100px));
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.room-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px 0 24px clamp(19px, 2.9vw, 49px);
+  scrollbar-width: thin;
+}
+.room-copy h2 {
+  font: 650 clamp(36px, 3.6vw, 66px) / 1.16 "Songti SC", "Noto Serif CJK SC", STSong, serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 18px;
+  color: #fff1d8;
+}
+.room-copy h3 {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: #d0c4ad;
+  margin: 0 0 7px;
+}
+.room-copy p {
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.85;
+  color: #e1d9c9;
+  margin: 10px 0 14px;
+}
+.achievement-list {
+  display: grid;
+}
+.achievement-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  position: relative;
+  padding: 12px 24px 12px 0;
+  border-top: 1px solid #ffffff25;
+}
+.achievement-entry span {
+  font-size: 13px;
+  color: #d1c9b8;
+}
+.achievement-entry strong {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: clamp(18px, 1.55vw, 29px);
+  font-weight: 550;
+  grid-column: 1;
+}
+.achievement-entry i {
+  font-style: normal;
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f8be73;
+}
+.achievement-entry:hover,
+.room-copy a:hover,
+.room-copy button:hover {
+  color: #ffd591;
+}
+.room-copy [data-room-panel]:not([data-room-panel="home"]) a,
+.room-copy button,
+.room-copy summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  cursor: pointer;
+  margin: 2px 12px 2px 0;
+  font-size: 14px;
+  color: #fae7c5;
+  background: none;
+  padding: 3px 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+.room-copy .room-back {
+  display: block;
+  margin-top: 13px;
+  color: #c2baac;
+}
+.room-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  grid-column: 1/-1;
+  gap: 12px;
+  margin: 0 clamp(18px, 2.9vw, 48px);
+  border-top: 1px solid #ffffff23;
+  min-height: 49px;
+}
+.room-links {
+  display: flex;
+  gap: clamp(10px, 2vw, 28px);
+}
+.room-links button,
+.drive-bar button {
+  background: none;
+  border: none;
+  color: inherit;
+  min-height: 44px;
+  padding: 0;
+  font-size: 13px;
+}
+.world-hint {
+  font-size: 13px;
+  color: #d0c6b5;
+}
+.room-image,
+.street-art {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.world-canvas,
+.world-hit {
+  position: absolute;
+  inset: 0;
+}
+.world-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.room-image {
+  cursor: grab;
+}
+.room-image:active {
+  cursor: grabbing;
+}
+.world-hit {
+  pointer-events: none;
+  overflow: hidden;
+}
+.scene-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: #fff5dc;
+  background: #172225ed;
+  border: 1px solid #b9ad8e80;
+  border-radius: 5px;
+  box-shadow: 0 2px 7px #1115;
+  font-weight: 530;
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  pointer-events: auto;
+  min-height: 28px;
+}
+.scene-pin:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #edb066;
+}
+.scene-pin:after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.scene-pin:hover,
+.scene-pin:focus-visible {
+  background: #60442d;
+  color: #fff;
+}
+.night-stage :focus-visible {
+  outline: 2px solid #f9cc87;
+  outline-offset: 2px;
+}
+.room-image:not(.world-ready),
+.room-image.world-fallback {
+  background: url(room-poster.webp) center/contain no-repeat;
+}
+.street-art:not(.world-ready),
+.street-art.world-fallback {
+  background: url(street-poster.webp) center/contain no-repeat;
+}
+.street-heading {
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.street-heading h2 {
+  font: 650 clamp(28px, 3vw, 48px) / 1.2 "Songti SC", STSong, serif;
+}
+.street-heading p,
+.drive-bar p {
+  font-size: 14px;
+  color: #636b61;
+}
+.street-art {
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 45% 40%, #f2e8d1, #d4c6aa);
+  height: clamp(370px, 50vw, 620px);
+  cursor: crosshair;
+}
+.street-art .scene-pin {
+  background: #fff9e9;
+  color: #33443c;
+  border-color: #989c88;
+}
+.street-art .scene-pin:before {
+  background: #a64b36;
+}
+.street-art .scene-pin[aria-current="true"] {
+  background: #284f43;
+  color: white;
+}
+.drive-bar,
+.places {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.drive-bar {
+  min-height: 55px;
+  border-bottom: 1px solid #d4d1c4;
+}
+.drive-bar p {
+  margin-right: auto;
+}
+.drive-bar a,
+.places a {
+  color: #375548;
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.places a[aria-current="true"] {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.street-stop {
+  max-width: 850px;
+}
+.street-stop summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+}
+.street-stop ul {
+  padding: 0;
+  list-style: none;
+}
+.street-stop a {
+  display: flex;
+  padding: 9px 0;
+  justify-content: space-between;
+  color: #3f544a;
+  border-bottom: 1px solid #dedbd0;
+}
+.street-section.enhanced .street-stop:not([open]) {
+  display: none;
+}
+.street-stop[open] {
+  padding: 12px 0;
+}
+.studio-dialog {
+  width: min(960px, 94vw);
+  border: 0;
+  border-radius: 7px;
+  max-height: 90svh;
+  padding: 0;
+  color: #242a24;
+  background: #f7f4ec;
+}
+.studio-dialog::backdrop {
+  background: #141d1cd9;
+}
+.studio-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #ceccbe;
+}
+.studio-dialog h2 {
+  font-size: 18px;
+}
+.studio-dialog button {
+  background: none;
+  border: 1px solid #bebbae;
+  border-radius: 4px;
+  padding: 4px 12px;
+  min-height: 42px;
+}
+.event-frame iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: min(70svh, 660px);
+  background: white;
+}
+.scene-notes {
+  max-width: 650px;
+  padding: 30px;
+  margin: auto;
+  line-height: 1.9;
+}
+.scene-notes p {
+  margin: 14px 0;
+}
+.scene-notes a {
+  text-decoration: underline;
+}
+.footer:has(.idea-tide) {
+  width: 100%;
+  height: clamp(320px, 24vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(30px, 4vw, 56px) 0 0;
+  margin: 32px 0 0;
+  align-content: start;
+  gap: 11px;
+  border: 0;
+}
+.footer:has(.idea-tide) p,
+.footer:has(.idea-tide) address,
+.footer:has(.idea-tide) > a {
+  position: relative;
+  z-index: 1;
+}
+.footer:has(.idea-tide) .footer-slogan {
+  font-size: clamp(21px, 2.7vw, 44px);
+  pointer-events: none;
+}
+.idea-tide {
+  position: relative;
+  order: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  touch-action: pan-y;
+}
+.footer:has(.idea-tide) .footer-slogan span {
+  font-size: 0.62em;
+}
+@media (max-width: 820px) {
+  .night-stage {
+    grid-template-columns: minmax(185px, 26%) minmax(0, 1fr);
+    min-height: 410px;
+    height: 65vw;
+    max-height: 620px;
+  }
+  .room-copy {
+    padding-left: 16px;
+  }
+  .room-copy h2 {
+    font-size: 34px;
+  }
+  .room-image .scene-pin {
+    font-size: 11px;
+  }
+  .room-tools {
+    margin-inline: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .night-stage {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 8px calc(0px - var(--page-inset)) 18px;
+    border-radius: 0;
+  }
+  .room-image {
+    order: 1;
+    width: 100%;
+    height: clamp(225px, 63vw, 330px);
+  }
+  .room-copy {
+    order: 2;
+    width: 100%;
+    padding: 7px 14px 12px;
+    align-self: stretch;
+    max-height: none;
+  }
+  .room-copy [data-room-panel="home"] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 0 10px;
+  }
+  .room-copy h2 {
+    font-size: 27px;
+    margin: 3px 0 8px;
+  }
+  .room-copy h3 {
+    font-size: 12px;
+  }
+  .achievement-list {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .achievement-entry {
+    padding: 7px 0 4px;
+    display: flex;
+    flex-direction: column;
+  }
+  .achievement-entry strong {
+    font-size: clamp(15px, 4vw, 19px);
+  }
+  .achievement-entry span {
+    font-size: 12px;
+  }
+  .achievement-entry i {
+    display: none;
+  }
+  .room-tools {
+    order: 3;
+    width: 100%;
+    min-height: 42px;
+    margin-inline: 14px;
+  }
+  .world-hint {
+    font-size: 11px;
+  }
+  .room-links {
+    gap: 10px;
+  }
+  .room-links button {
+    font-size: 12px;
+  }
+  .room-image .scene-pin,
+  .street-art .scene-pin {
+    font-size: 10px;
+    min-height: 23px;
+    padding: 3px 5px;
+  }
+  .room-copy p {
+    margin: 4px 0;
+    line-height: 1.6;
+  }
+  .street-heading {
+    display: block;
+  }
+  .street-art {
+    height: 325px;
+    margin-inline: calc(0px - var(--page-inset));
+    border-radius: 0;
+  }
+  .street-heading p {
+    margin-top: 5px;
+  }
+  .places {
+    gap: 0 14px;
+  }
+  .drive-bar {
+    gap: 8px;
+  }
+  .drive-bar p {
+    font-size: 12px;
+  }
+  .footer:has(.idea-tide) {
+    height: 270px;
+    padding-top: 27px;
+  }
+
+  .scene-notes {
+    padding: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-stage *,
+  .street-section * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
