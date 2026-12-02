@@ -11,6 +11,7 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webp": "image/webp",
@@ -198,7 +199,7 @@ const server = createServer(async (request, response) => {
       return json(response, 405, { error: "页面支持 GET 和 HEAD" });
     }
     const file = resolve(root, "." + (pathname.endsWith("/") ? pathname + "index.html" : pathname));
-    const type = types[extname(file)];
+    const type = types[extname(file).toLowerCase()];
     if (!file.startsWith(root + sep) || !type) return json(response, 404, { error: "页面不存在" });
     const info = await stat(file).catch(() => null);
     if (!info?.isFile()) return json(response, 404, { error: "页面不存在" });
